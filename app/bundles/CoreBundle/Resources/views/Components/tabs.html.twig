@@ -26,18 +26,18 @@
 {% macro tagContent(tab, variant) %}
     {% if tab.renderTag is defined and tab.renderTag %}
         {% set tagData = tab.renderTag|merge({'color': tab.renderTag.color|default('primary'), 'size': tab.renderTag.size|default('sm')}) %}
-        <div class="tabs__nav-item-tag{% if variant == 'line' %} ms-2{% elseif variant == 'contained' %} ms-3{% endif %}">
+        <span class="tabs__nav-item-tag{% if variant == 'line' %} ms-2{% elseif variant == 'contained' %} ms-3{% endif %}">
             {% include '@MauticCore/Helper/_tag.html.twig' with {'tags': [tagData]} %}
-        </div>
+        </span>
     {% endif %}
 {% endmacro %}
 
 {% macro secondaryLabel(tab) %}
     {% if tab.secondaryLabel is defined and tab.secondaryLabel %}
         {% set secondaryLabel = tab.secondaryLabel|trans %}
-        <div class="tabs__nav-item-secondary-label type-label-01 text-start" title="{{ secondaryLabel|e('html_attr') }}">
+        <span class="tabs__nav-item-secondary-label d-block type-label-01 text-start" title="{{ secondaryLabel|e('html_attr') }}">
             {{ secondaryLabel }}
-        </div>
+        </span>
     {% endif %}
 {% endmacro %}
 
@@ -72,25 +72,25 @@
                         aria-selected="{{ (isActive ? 'true' : 'false')|e('html_attr') }}"
                         {% if isDisabled %}disabled tabindex="-1"{% endif %}>
                     {% if variant == 'iconOnly' %}
-                        <div class="tabs__nav-item-label-wrapper">
+                        <span class="tabs__nav-item-label-wrapper">
                             {% if tab.renderTag is defined and tab.renderTag %}
                                 {{ _self.tagContent(tab, variant) }}
                             {% elseif tab.renderIcon is defined and tab.renderIcon %}
                                 <i class="tabs__nav-item-icon {{ tab.renderIcon|e('html_attr') }}" aria-hidden="true" focusable="false"></i>
                             {% endif %}
-                        </div>
+                        </span>
                     {% elseif variant == 'vertical' %}
-                        <div class="tabs__nav-item-label-wrapper justify-content-between">
+                        <span class="tabs__nav-item-label-wrapper justify-content-between">
                             <span class="tabs__nav-item-label">{{ tabLabel|trans }}</span>
                             {% if tab.renderTag is defined and tab.renderTag %}
                                 {{ _self.tagContent(tab, variant) }}
                             {% else %}
                                 {{ _self.iconContent(tab, variant) }}
                             {% endif %}
-                        </div>
+                        </span>
                         {{ _self.secondaryLabel(tab) }}
                     {% else %}
-                        <div class="tabs__nav-item-label-wrapper">
+                        <span class="tabs__nav-item-label-wrapper">
                             {% if variant == 'line' %}
                                 {% if tab.renderTag is defined and tab.renderTag %}
                                     {{ _self.tagContent(tab, variant) }}
@@ -106,7 +106,7 @@
                                     {{ _self.iconContent(tab, variant) }}
                                 {% endif %}
                             {% endif %}
-                        </div>
+                        </span>
                         {% if variant == 'contained' %}
                             {{ _self.secondaryLabel(tab) }}
                         {% endif %}
