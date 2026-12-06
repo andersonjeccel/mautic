@@ -74,7 +74,7 @@
                 </div>
 
         {% endset %}
-        {% set tabsviewsfield = tabsviewsfield|merge([{'id': 'general', 'label': 'mautic.form.field.section.general', 'content': tabsviewsfieldContent0, 'className': 'pa-16', 'paneAttributes': {'role': 'tabpanel'}, 'itemAttributes': {'role': 'presentation'}, 'hasError': generalTabError}]) %}
+        {% set tabsviewsfield = tabsviewsfield|merge([{'id': 'general', 'label': 'mautic.form.field.section.general', 'content': tabsviewsfieldContent0, 'className': 'pa-16', 'hasError': generalTabError}]) %}
         {% if showConditions %}
         {% set tabsviewsfieldContent1 %}
                             <div class="row">
@@ -100,7 +100,7 @@
             </div>
 
         {% endset %}
-        {% set tabsviewsfield = tabsviewsfield|merge([{'id': 'conditions', 'label': 'mautic.form.field.form.condition', 'content': tabsviewsfieldContent1, 'className': 'pa-16', 'paneAttributes': {'role': 'tabpanel'}, 'itemAttributes': {'role': 'presentation'}, 'hasError': conditionsTabError}]) %}
+        {% set tabsviewsfield = tabsviewsfield|merge([{'id': 'conditions', 'label': 'mautic.form.field.form.condition', 'content': tabsviewsfieldContent1, 'className': 'pa-16', 'hasError': conditionsTabError}]) %}
         {% endif %}
             {% if form.mappedField is defined %}
         {% set tabsviewsfieldContent2 %}
@@ -204,7 +204,7 @@
                   </div>
 
         {% endset %}
-        {% set tabsviewsfield = tabsviewsfield|merge([{'id': 'properties', 'label': 'mautic.form.field.section.properties', 'content': tabsviewsfieldContent4, 'className': 'pa-16', 'paneAttributes': {'role': 'tabpanel'}, 'itemAttributes': {'role': 'presentation'}, 'hasError': propertiesTabError}]) %}
+        {% set tabsviewsfield = tabsviewsfield|merge([{'id': 'properties', 'label': 'mautic.form.field.section.properties', 'content': tabsviewsfieldContent4, 'className': 'pa-16', 'hasError': propertiesTabError}]) %}
             {% endif %}
             {% if showAttributes %}
         {% set tabsviewsfieldContent5 %}
@@ -230,7 +230,7 @@
                   </div>
 
         {% endset %}
-        {% set tabsviewsfield = tabsviewsfield|merge([{'id': 'progressive-profiling', 'label': 'mautic.form.field.section.progressive.profiling', 'content': tabsviewsfieldContent6, 'className': 'pa-16', 'paneAttributes': {'role': 'tabpanel'}, 'itemAttributes': {'role': 'progressive-profiling'}}]) %}
+        {% set tabsviewsfield = tabsviewsfield|merge([{'id': 'progressive-profiling', 'label': 'mautic.form.field.section.progressive.profiling', 'content': tabsviewsfieldContent6, 'className': 'pa-16'}]) %}
             {% endif %}
         {{ include('@MauticCore/Components/tabs.html.twig', {'tabs': tabsviewsfield, 'variant': 'contained'}) }}
         {{ form_row(form.parent) }}
