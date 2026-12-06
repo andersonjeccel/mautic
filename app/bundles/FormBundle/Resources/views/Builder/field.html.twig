@@ -110,7 +110,7 @@
                   </div>
 
         {% endset %}
-        {% set tabsviewsfield = tabsviewsfield|merge([{'id': 'mappedfields', 'label': 'mautic.form.field.section.mappedfield', 'content': tabsviewsfieldContent2, 'className': 'pa-16', 'paneAttributes': {'role': 'tabpanel'}, 'itemAttributes': {'role': 'presentation'}}]) %}
+        {% set tabsviewsfield = tabsviewsfield|merge([{'id': 'mappedfields', 'label': 'mautic.form.field.section.mappedfield', 'content': tabsviewsfieldContent2, 'className': 'pa-16'}]) %}
             {% endif %}
             {% if form.isRequired is defined %}
         {% set tabsviewsfieldContent3 %}
@@ -155,7 +155,7 @@
                       {% endif %}
 
         {% endset %}
-        {% set tabsviewsfield = tabsviewsfield|merge([{'id': 'required', 'label': 'mautic.form.field.section.validation', 'content': tabsviewsfieldContent3, 'className': 'pa-16', 'paneAttributes': {'role': 'tabpanel'}, 'itemAttributes': {'role': 'presentation'}}]) %}
+        {% set tabsviewsfield = tabsviewsfield|merge([{'id': 'required', 'label': 'mautic.form.field.section.validation', 'content': tabsviewsfieldContent3, 'className': 'pa-16'}]) %}
             {% endif %}
             {% if showProperties %}
         {% set tabsviewsfieldContent4 %}
@@ -217,7 +217,7 @@
                   </div>
 
         {% endset %}
-        {% set tabsviewsfield = tabsviewsfield|merge([{'id': 'attributes', 'label': 'mautic.form.field.section.attributes', 'content': tabsviewsfieldContent5, 'className': 'pa-16', 'paneAttributes': {'role': 'tabpanel'}, 'itemAttributes': {'role': 'presentation'}}]) %}
+        {% set tabsviewsfield = tabsviewsfield|merge([{'id': 'attributes', 'label': 'mautic.form.field.section.attributes', 'content': tabsviewsfieldContent5, 'className': 'pa-16'}]) %}
             {% endif %}
             {% if showBehavior %}
         {% set tabsviewsfieldContent6 %}
