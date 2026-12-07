@@ -69,7 +69,7 @@
     } only %}
     {% endset %}
 
-    {% include '@Marketplace/Package/Details/content-block.html.twig' with {
+    {% include '@MauticCore/Components/content-block.html.twig' with {
         heading: packageDetail.packageBase.type == 'mautic-plugin' ? 'marketplace.package.similar_templates.heading.plugin' : packageDetail.packageBase.type == 'mautic-theme' ? 'marketplace.package.similar_templates.heading.theme' : 'marketplace.package.similar_templates.heading.resource',
         childContainer: similarTemplatesContent
     } %}
