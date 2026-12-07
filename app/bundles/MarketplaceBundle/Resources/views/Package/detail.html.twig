@@ -43,20 +43,6 @@
  }}) %}
 {% endif %}
 
-{% set buttons = buttons|merge([{
-    'attr': {
-        'id': 'ratePackage',
-        'href': marketplaceWebsiteUrl ~ '/package/' ~ packageDetail.packageBase.getVendorName() ~ '/' ~ packageDetail.packageBase.getPackageName(),
-        'target': '_blank',
-        'rel': 'noopener noreferrer',
-        'data-toggle': '',
-        'class': 'btn btn-primary btn-nospin',
-    },
-    'btnText': 'mautic.marketplace.rate.package'|trans,
-    'iconClass': 'ri-star-line',
-    'primary': true,
-}]) %}
-
 {% if latestVersion and latestVersion.wiki %}
  {% set buttons = buttons|merge({0:{
      'attr' : {
