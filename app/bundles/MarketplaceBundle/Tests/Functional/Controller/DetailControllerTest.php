@@ -39,44 +39,13 @@ final class DetailControllerTest extends MauticMysqlTestCase
         $this->assertStringContainsString($latestVersion, (string) $responseContent);
     }
 
-    #[DataProvider('invalidDetailedDescriptions')]
-    public function testInvalidDetailedDescriptionFallsBackToBaseDescription(mixed $description): void
-    {
-        $payload = json_decode(file_get_contents(__DIR__.'/../../ApiResponse/detail.json'), true, 512, JSON_THROW_ON_ERROR);
-        foreach ($payload['package']['versions'] as &$version) {
-            $version['extra']['detailed_description'] = $description;
-            $version['extra']['expected_outcomes'] = ['unexpected' => 'Invalid outcomes'];
-        }
-        unset($version);
-        $this->getClientMockHandler()->append(new Response(200, [], json_encode($payload, JSON_THROW_ON_ERROR)));
-
-        $crawler = $this->client->request('GET', '/s/marketplace/detail/koco/mautic-recaptcha-bundle');
-        $this->assertResponseIsSuccessful();
-        $this->assertSame($payload['package']['description'], trim($crawler->filter('.marketplace-description')->text()));
-        $this->assertStringNotContainsString('Invalid outcomes', $crawler->text());
-        $this->assertStringNotContainsString('<script>alert(1)</script>', (string) $this->client->getResponse()->getContent());
-    }
-
-    /**
-     * @return iterable<string, array{mixed}>
-     */
-    public static function invalidDetailedDescriptions(): iterable
-    {
-        yield 'array' => [['unexpected' => '<script>alert(1)</script>']];
-        yield 'boolean' => [true];
-        yield 'number' => [42];
-        yield 'null' => [null];
-        yield 'empty string' => [''];
-        yield 'whitespace' => [" \n\t"];
-    }
-
     public function testRichPackageMetadataAndMarkdown(): void
     {
         $payload = json_decode(file_get_contents(__DIR__.'/../../ApiResponse/detail.json'), true, 512, JSON_THROW_ON_ERROR);
+        $payload['package']['description'] = "## Included features\n\n- **Recovery emails**\n\n<script>alert(1)</script>\n\n[Unsafe](javascript:alert(1))";
         foreach ($payload['package']['versions'] as &$version) {
             $version['extra'] = [
                 'display_name' => 'Campaign example',
-                'detailed_description' => "## Included features\n\n- **Recovery emails**\n\n<script>alert(1)</script>\n\n[Unsafe](javascript:alert(1))",
                 'expected_outcomes' => 'More **conversions**',
                 'industry' => ['Retail'],
                 'mautic' => ['headline' => 'Bring customers back', 'languages' => ['en'], 'works-with' => ['^7.0']],
@@ -89,10 +58,10 @@ final class DetailControllerTest extends MauticMysqlTestCase
         $crawler = $this->client->request('GET', '/s/marketplace/detail/koco/mautic-recaptcha-bundle');
         self::assertResponseIsSuccessful();
         $this->assertCount(0, $crawler->filter('blockquote'));
-        $this->assertSame('Included features', $crawler->filter('.marketplace-description h2')->text());
-        $this->assertSame('Recovery emails', $crawler->filter('.marketplace-description li strong')->text());
-        $this->assertCount(0, $crawler->filter('.marketplace-description script'));
-        $this->assertCount(0, $crawler->filter('.marketplace-description a[href^="javascript:"]'));
+        $this->assertSame('Included features', $crawler->filter('.marketplace-detail__description h2')->text());
+        $this->assertSame('Recovery emails', $crawler->filter('.marketplace-detail__description li strong')->text());
+        $this->assertCount(0, $crawler->filter('.marketplace-detail__description script'));
+        $this->assertCount(0, $crawler->filter('.marketplace-detail__description a[href^="javascript:"]'));
         $this->assertStringContainsString('Campaign example', $crawler->filter('.leadspace h1')->text());
         $this->assertStringContainsString('Retail', $crawler->text());
         $this->assertStringContainsString('^7.0', $crawler->text());

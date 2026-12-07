@@ -1,0 +1,15 @@
+<section class="detail-header mt-80">
+    {% set contentBlockChild %}
+        <div class="marketplace-detail__description type-body-02">{{ packageDetail.packageBase.description|marketplace_markdown|purify }}</div>
+    {% endset %}
+
+    <div class="row justify-content-between">
+        <div class="col-xs-12 col-sm-12 col-md-7">
+            {% include '@Marketplace/Package/Details/content-block.html.twig' with {
+                heading: 'marketplace.package.description',
+                childContainer: contentBlockChild,
+                hasBorder: true
+            } %}
+        </div>
+    </div>
+</section>
