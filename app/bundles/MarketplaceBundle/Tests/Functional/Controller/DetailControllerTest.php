@@ -192,7 +192,8 @@ final class DetailControllerTest extends MauticMysqlTestCase
 
         // Verify star ratings are rendered (john_doe has 5 stars, jane_smith has 4)
         $starRows = $crawler->filter('.ri-star-fill');
-        $this->assertGreaterThanOrEqual(9, $starRows->count()); // 5 + 4 filled stars
+        $this->assertGreaterThanOrEqual(9, $starRows->count());
+        $this->assertCount(0, $crawler->filter('.marketplace-package-reviews form')); // 5 + 4 filled stars
     }
 
     public function testMarketplaceDetailPageHandlesNoReviews(): void

@@ -158,36 +158,7 @@
         'style': 'line'
     } %}
 
-    <div class="panel">
-        <div class="panel-heading">
-            <div class="panel-title">{% trans %}marketplace.reviews{% endtrans %}</div>
-        </div>
-        <div class="panel-body">{{ 'marketplace.package.rating.summary'|trans({'%rating%': packageDetail.packageBase.averageRating|number_format(1), '%count%': packageDetail.reviews|length}) }}</div>
-        {% for review in packageDetail.reviews %}
-        <div class="row">
-            <div class="col-md-2">
-                <ul class="list-inline pt-24 ps-24 pe-24">
-                    {% for i in 1..5 %}
-                        <li>
-                            {% if i <= review.rating %}
-                                <i class="ri-star-fill text-warning"></i>
-                            {% else %}
-                                <i class="ri-star-line text-muted"></i>
-                            {% endif %}
-                        </li>
-                    {% endfor %}
-                </ul>
-            </div>
-            <div class="col-md-10">
-                <blockquote>
-                    <p>{{ review.review }}</p>
-                    <footer>{{ review.username }}</footer>
-                </blockquote>
-            </div>
-        </div>
-        <hr/>
-        {% endfor %}
-    </div>
+    {% include '@Marketplace/Package/Details/section--reviews.html.twig' with {reviewsModalId: 'marketplace-reviews-modal'} %}
 </div>
 
 <div class="col-md-3 pb-24">
