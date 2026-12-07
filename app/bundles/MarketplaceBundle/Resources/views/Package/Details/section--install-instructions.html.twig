@@ -244,7 +244,7 @@
 
     {%- endset %}
 
-    {% include '@Marketplace/Package/Details/content-block.html.twig' with {
+    {% include '@MauticCore/Components/content-block.html.twig' with {
         heading: 'marketplace.package.install_instructions.heading',
         subheading: latestVersion.extra.install_instructions|default(''),
         cta: {
