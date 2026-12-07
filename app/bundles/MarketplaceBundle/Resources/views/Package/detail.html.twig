@@ -262,8 +262,6 @@
     </div>
     <hr>
 
-    {% include '@Marketplace/Package/Details/section--install-instructions.html.twig' %}
-
     {% include '@MauticCore/Components/tabs.html.twig' with {
         'tabs': [
             {
@@ -279,6 +277,8 @@
     } %}
 
 </div>
+
+{% include '@Marketplace/Package/Details/section--install-instructions.html.twig' %}
 
 {{- include('@MauticCore/Helper/modal.html.twig', {
     'id'            : 'InstallationInProgressModal',
