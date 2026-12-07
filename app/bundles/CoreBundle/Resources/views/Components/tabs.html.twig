@@ -25,7 +25,7 @@
 
 {% macro tagContent(tab, variant) %}
     {% if tab.renderTag is defined and tab.renderTag %}
-        {% set tagData = tab.renderTag|merge({'color': tab.renderTag.color|default('primary'), 'size': tab.renderTag.size|default('sm')}) %}
+        {% set tagData = tab.renderTag|merge({'color': tab.renderTag.color|default('primary'), 'size': tab.renderTag.size|default('sm'), 'wrapper_tag': 'span'}) %}
         <span class="tabs__nav-item-tag{% if variant == 'line' %} ms-2{% elseif variant == 'contained' %} ms-3{% endif %}">
             {% include '@MauticCore/Helper/_tag.html.twig' with {'tags': [tagData]} %}
         </span>
