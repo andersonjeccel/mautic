@@ -23,6 +23,18 @@
             {% include '@Marketplace/Package/Details/section--statistics.html.twig' %}
         </div>
         <div class="col-xs-12 col-md-4">
+            <div class="d-grid mb-12">
+                {% include '@MauticCore/Helper/button.html.twig' with {
+                    buttons: [{
+                        label: 'marketplace.package.download',
+                        variant: 'primary',
+                        size: '2xl',
+                        icon: 'ri-download-line',
+                        href: marketplaceWebsiteUrl|trim('/', 'right') ~ '/package/' ~ packageDetail.packageBase.vendorName|url_encode ~ '/' ~ packageDetail.packageBase.packageName|url_encode ~ '/download',
+                        attributes: {id: 'package-cta'}
+                    }]
+                } only %}
+            </div>
             {% include '@Marketplace/Package/Details/section--metadata.html.twig' %}
             {% include '@Marketplace/Package/Details/section--versions.html.twig' %}
             <div class="tile mt-12">

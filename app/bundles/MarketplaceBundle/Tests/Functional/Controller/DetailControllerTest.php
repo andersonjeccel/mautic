@@ -47,6 +47,7 @@ final class DetailControllerTest extends MauticMysqlTestCase
         $this->assertResponseIsSuccessful();
         $this->assertCount(2, $page->filter('.marketplace-package-related .card-group__item'));
         $this->assertSelectorTextContains('.marketplace-package-related', 'Similar campaigns');
+        $this->assertSame('https://marketplace.mautic.org/package/koco/mautic-recaptcha-bundle/download', $page->filter('#package-cta')->attr('href'));
     }
 
     #[DataProvider('dataProvider')]
