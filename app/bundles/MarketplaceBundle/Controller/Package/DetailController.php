@@ -99,7 +99,9 @@ final class DetailController extends CommonController
         );
     }
 
-    /** @return list<PackageBase> */
+    /**
+     * @return list<PackageBase>
+     */
     private function getSimilarPackages(PackageBase $package): array
     {
         if (!in_array($package->type, ['mautic-plugin', 'mautic-theme', 'mautic-resource'], true)) {
