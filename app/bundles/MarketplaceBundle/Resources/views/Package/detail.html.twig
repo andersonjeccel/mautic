@@ -137,6 +137,7 @@
     } only %}
 
     {% include '@Marketplace/Package/Details/section--description.html.twig' %}
+    {% include '@Marketplace/Package/Details/section--gallery.html.twig' %}
 
     <div class="mt-24">
         {% if latestVersion.extra.mautic.headline|default('') %}<p class="lead">{{ latestVersion.extra.mautic.headline }}</p>{% endif %}
