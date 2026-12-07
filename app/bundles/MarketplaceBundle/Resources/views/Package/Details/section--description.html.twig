@@ -13,8 +13,8 @@
         {% endif %}
     {% endset %}
 
-    <div class="row justify-content-between">
-        <div class="col-xs-12 col-sm-12 col-md-7">
+    <div class="marketplace-package-detail__columns">
+        <div class="marketplace-package-detail__description">
             {% include '@MauticCore/Components/content-block.html.twig' with {
                 heading: 'marketplace.package.description',
                 childContainer: contentBlockChild,
@@ -22,7 +22,7 @@
             } %}
             {% include '@Marketplace/Package/Details/section--statistics.html.twig' %}
         </div>
-        <div class="col-xs-12 col-md-4">
+        <div class="marketplace-package-detail__sidebar">
             <div class="d-grid mb-12">
                 {% include '@MauticCore/Helper/button.html.twig' with {
                     buttons: [{
@@ -31,7 +31,7 @@
                         size: '2xl',
                         icon: 'ri-download-line',
                         href: marketplaceWebsiteUrl|trim('/', 'right') ~ '/package/' ~ packageDetail.packageBase.vendorName|url_encode ~ '/' ~ packageDetail.packageBase.packageName|url_encode ~ '/download',
-                        attributes: {id: 'package-cta'}
+                        attributes: {id: 'package-cta', class: 'w-100'}
                     }]
                 } only %}
             </div>

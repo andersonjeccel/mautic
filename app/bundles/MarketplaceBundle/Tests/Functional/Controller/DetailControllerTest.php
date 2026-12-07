@@ -50,6 +50,18 @@ final class DetailControllerTest extends MauticMysqlTestCase
         $this->assertSame('https://marketplace.mautic.org/package/koco/mautic-recaptcha-bundle/download', $page->filter('#package-cta')->attr('href'));
     }
 
+    public function testInstallInstructionsNameThePlugin(): void
+    {
+        $this->getClientMockHandler()->append(
+            new Response(200, [], file_get_contents(__DIR__.'/../../ApiResponse/detail.json')),
+            new Response(200, [], file_get_contents(__DIR__.'/../../ApiResponse/list_empty.json')),
+        );
+        $this->client->request('GET', '/s/marketplace/detail/koco/mautic-recaptcha-bundle');
+        $this->assertResponseIsSuccessful();
+        $this->assertSelectorTextContains('.marketplace-package-install', 'composer require koco/mautic-recaptcha-bundle');
+        $this->assertSelectorTextContains('.marketplace-package-install', 'php bin/console mautic:marketplace:install koco/mautic-recaptcha-bundle');
+    }
+
     #[DataProvider('dataProvider')]
     public function testMarketplaceDetailPage(string $requestedPackage, int $responseCode, string $foundPackageName, string $foundPackageDesc): void
     {

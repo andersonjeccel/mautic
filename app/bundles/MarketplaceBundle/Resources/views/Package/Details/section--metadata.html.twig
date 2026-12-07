@@ -1,4 +1,4 @@
-<dl class="tile">
+<dl class="tile mb-0">
 
                 <dt class="type-heading-01">{{ 'marketplace.package.sidebar.last_updated'|trans }}</dt>
                 {% if packageDetail.time %}
@@ -13,7 +13,7 @@
 
 
 
-                    <dt class="type-heading-01">{{ 'marketplace.package.sidebar.language'|trans }}</dt>
+                    <dt class="type-heading-01 mt-24">{{ 'marketplace.package.sidebar.language'|trans }}</dt>
                     {% if latestVersion.extra.mautic.languages is defined and latestVersion.extra.mautic.languages is not empty %}
                     <dd>{{ latestVersion.extra.mautic.languages|join(', ') }}</dd>
                     {% elseif packageDetail.language %}
