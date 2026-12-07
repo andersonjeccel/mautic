@@ -133,10 +133,6 @@
     {% include '@MauticCore/Helper/nav_tabs.html.twig' with {
         'tabs': [
             {
-                'title': 'mautic.core.overview',
-                'content': include('@bundles/MarketplaceBundle/Resources/views/Package/Details/details--tab_overview.html.twig')
-            },
-            {
                 'title': 'mautic.core.details',
                 'content': include('@bundles/MarketplaceBundle/Resources/views/Package/Details/details--tab_details.html.twig')
             }
@@ -145,6 +141,7 @@
     } %}
 
     {% include '@Marketplace/Package/Details/section--reviews.html.twig' with {reviewsModalId: 'marketplace-reviews-modal'} %}
+    {% include '@Marketplace/Package/Details/section--install-instructions.html.twig' %}
 </div>
 
 <div class="col-md-3 pb-24">
