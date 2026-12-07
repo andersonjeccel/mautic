@@ -53,6 +53,7 @@ final class DetailControllerTest extends MauticMysqlTestCase
         $this->assertStringContainsString($foundPackageDesc, (string) $responseContent);
         $this->assertStringContainsString($foundPackageName, (string) $responseContent);
         $this->assertStringContainsString($latestVersion, (string) $responseContent);
+        $this->assertSelectorTextContains('.marketplace-package-stats', 'Downloads');
     }
 
     public function testRichPackageMetadataAndMarkdown(): void
