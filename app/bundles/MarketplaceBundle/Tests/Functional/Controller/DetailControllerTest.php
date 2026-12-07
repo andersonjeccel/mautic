@@ -42,10 +42,10 @@ final class DetailControllerTest extends MauticMysqlTestCase
     public function testRichPackageMetadataAndMarkdown(): void
     {
         $payload = json_decode(file_get_contents(__DIR__.'/../../ApiResponse/detail.json'), true, 512, JSON_THROW_ON_ERROR);
-        $payload['package']['description'] = "## Included features\n\n- **Recovery emails**\n\n<script>alert(1)</script>\n\n[Unsafe](javascript:alert(1))";
         foreach ($payload['package']['versions'] as &$version) {
             $version['extra'] = [
                 'display_name' => 'Campaign example',
+                'detailed_description' => "## Included features\n\n- **Recovery emails**\n\n<script>alert(1)</script>\n\n[Unsafe](javascript:alert(1))",
                 'expected_outcomes' => 'More **conversions**',
                 'industry' => ['Retail'],
                 'mautic' => ['headline' => 'Bring customers back', 'languages' => ['en'], 'works-with' => ['^7.0']],
@@ -65,7 +65,8 @@ final class DetailControllerTest extends MauticMysqlTestCase
         $this->assertStringContainsString('Campaign example', $crawler->filter('.leadspace h1')->text());
         $this->assertStringContainsString('Retail', $crawler->text());
         $this->assertStringContainsString('^7.0', $crawler->text());
-        $this->assertStringContainsString('conversions', $crawler->text());
+        $this->assertSelectorTextContains('.detail-header section h3', 'Expected outcomes');
+        $this->assertSelectorTextContains('.detail-header section', 'conversions');
     }
 
     #[DataProvider('bannerProvider')]
