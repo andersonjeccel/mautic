@@ -15,7 +15,17 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
+    # A run that never started, for example one still waiting for approval when its PR is merged, has no artifact
+    - name: Check if the PR number was saved
+      id: pr-number
+      run: |
+        count=$(gh api "repos/${{ github.repository }}/actions/runs/${{ github.event.workflow_run.id }}/artifacts?name=pr-number" --jq '.total_count')
+        echo "count=$count" >> "$GITHUB_OUTPUT"
+      env:
+        GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
     - name: Download PR number
+      if: steps.pr-number.outputs.count != '0'
       uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
       with:
         name: pr-number
@@ -23,6 +33,7 @@ jobs:
         github-token: ${{ github.token }}
 
     - name: Remove check-coverage label
+      if: steps.pr-number.outputs.count != '0'
       run: gh pr edit "$(cat pr-number.txt)" --repo "${{ github.repository }}" --remove-label "check-coverage"
       env:
         GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
