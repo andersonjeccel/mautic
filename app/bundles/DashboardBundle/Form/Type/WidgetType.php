@@ -3,6 +3,7 @@
 namespace Mautic\DashboardBundle\Form\Type;
 
 use Mautic\CoreBundle\Form\Type\FormButtonsType;
+use Mautic\CoreBundle\Form\Type\SegmentedControlType;
 use Mautic\CoreBundle\Security\Permissions\CorePermissions;
 use Mautic\DashboardBundle\Entity\Widget;
 use Mautic\DashboardBundle\Event\WidgetFormEvent;
@@ -63,7 +64,7 @@ final class WidgetType extends AbstractType
 
         $builder->add(
             'width',
-            ChoiceType::class,
+            SegmentedControlType::class,
             [
                 'label'   => 'mautic.dashboard.widget.form.width',
                 'choices' => [
@@ -76,6 +77,7 @@ final class WidgetType extends AbstractType
                 'label_attr'        => ['class' => 'form-label'],
                 'attr'              => ['class' => 'form-control form-control-widget'],
                 'required'          => false,
+                'placeholder' => 'mautic.core.form.default',
             ]
         );
 
