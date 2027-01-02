@@ -92,7 +92,7 @@ final class TwilioIntegration extends AbstractIntegration
                     'placeholder' => 'mautic.core.form.default',
                     'multiple'          => false,
                     'attr'              => [
-                        'class' => 'form-control frequency',
+                        'class' => 'frequency',
                     ],
                 ]
             );
