@@ -92,7 +92,7 @@ Mautic.schedulePreview = function ($isScheduled, $unitTypeId, $scheduleDay, $sch
     }
     var unitVal = mQuery($unitTypeId).val();
     var scheduleDayVal = mQuery($scheduleDay).val();
-    var scheduleMonthFrequencyVal = mQuery($scheduleMonthFrequency).val();
+    var scheduleMonthFrequencyVal = $scheduleMonthFrequency.filter(':checked').val();
 
     mQuery.get(
         previewUrl + '/' + isScheduledVal + '/' + unitVal + '/' + scheduleDayVal + '/' + scheduleMonthFrequencyVal,

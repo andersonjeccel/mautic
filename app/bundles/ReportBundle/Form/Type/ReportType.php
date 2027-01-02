@@ -5,6 +5,7 @@ namespace Mautic\ReportBundle\Form\Type;
 use Mautic\CoreBundle\Form\EventListener\CleanFormSubscriber;
 use Mautic\CoreBundle\Form\EventListener\FormExitSubscriber;
 use Mautic\CoreBundle\Form\Type\FormButtonsType;
+use Mautic\CoreBundle\Form\Type\SegmentedControlType;
 use Mautic\CoreBundle\Form\Type\YesNoButtonGroupType;
 use Mautic\ReportBundle\Entity\Report;
 use Mautic\ReportBundle\Model\ReportModel;
@@ -364,17 +365,15 @@ final class ReportType extends AbstractType
 
             $builder->add(
                 'scheduleMonthFrequency',
-                ChoiceType::class,
+                SegmentedControlType::class,
                 [
                     'choices'           => SchedulerEnum::getMonthFrequencyForSelect(),
-                    'expanded'          => false,
                     'multiple'          => false,
                     'label'             => 'mautic.report.schedule.month_frequency',
                     'label_attr'        => ['class' => 'form-label'],
                     'placeholder'       => false,
                     'required'          => false,
                     'attr'              => [
-                        'class'                => 'form-control',
                         'data-report-schedule' => 'scheduleMonthFrequency',
                     ],
                 ]
