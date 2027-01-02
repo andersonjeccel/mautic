@@ -4,7 +4,7 @@ namespace MauticPlugin\MauticCrmBundle\Integration;
 
 use DateTime;
 use Exception;
-use Mautic\CoreBundle\Form\Type\ButtonGroupType;
+use Mautic\CoreBundle\Form\Type\SegmentedControlType;
 use Mautic\LeadBundle\Entity\Company;
 use Mautic\LeadBundle\Entity\CompanyRepository;
 use Mautic\LeadBundle\Entity\DoNotContactRepository;
@@ -862,7 +862,7 @@ final class SugarcrmIntegration extends CrmAbstractIntegration
     public function appendToForm($builder, array $data, $formArea): void
     {
         if ('keys' == $formArea) {
-            $builder->add('version', ButtonGroupType::class, [
+            $builder->add('version', SegmentedControlType::class, [
                 'choices' => [
                     '6.x/community' => '6',
                     '7.x'           => '7',
