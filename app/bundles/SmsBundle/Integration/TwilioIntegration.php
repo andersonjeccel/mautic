@@ -2,8 +2,8 @@
 
 namespace Mautic\SmsBundle\Integration;
 
+use Mautic\CoreBundle\Form\Type\SegmentedControlType;
 use Mautic\PluginBundle\Integration\AbstractIntegration;
-use Symfony\Component\Form\Extension\Core\Type\ChoiceType;
 use Symfony\Component\Form\Extension\Core\Type\NumberType;
 use Symfony\Component\Form\Extension\Core\Type\TextType;
 use Symfony\Component\Form\Form;
@@ -79,7 +79,7 @@ final class TwilioIntegration extends AbstractIntegration
             );
             $builder->add(
                 'frequency_time',
-                ChoiceType::class,
+                SegmentedControlType::class,
                 [
                     'choices' => [
                         'day'   => 'DAY',
@@ -89,6 +89,7 @@ final class TwilioIntegration extends AbstractIntegration
                     'label'             => 'mautic.lead.list.frequency.times',
                     'label_attr'        => ['class' => 'form-label'],
                     'required'          => false,
+                    'placeholder' => 'mautic.core.form.default',
                     'multiple'          => false,
                     'attr'              => [
                         'class' => 'form-control frequency',
