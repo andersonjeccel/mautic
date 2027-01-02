@@ -21,6 +21,8 @@ final class FormSubmitActionPointsChangeType extends AbstractType
             'operator',
             SegmentedControlType::class,
             [
+                'data'              => $options['data']['operator'] ?? 'plus',
+                'required'          => true,
                 'label'             => 'mautic.lead.lead.submitaction.operator',
                 'label_attr'        => ['class' => 'form-label'],
                 'choices'           => [
