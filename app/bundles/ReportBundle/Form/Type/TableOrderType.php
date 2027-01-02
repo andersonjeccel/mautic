@@ -2,6 +2,7 @@
 
 namespace Mautic\ReportBundle\Form\Type;
 
+use Mautic\CoreBundle\Form\Type\SegmentedControlType;
 use Symfony\Component\Form\AbstractType;
 use Symfony\Component\Form\Extension\Core\Type\ChoiceType;
 use Symfony\Component\Form\FormBuilderInterface;
@@ -43,13 +44,12 @@ final class TableOrderType extends AbstractType
         // Direction
         $builder->add(
             'direction',
-            ChoiceType::class,
+            SegmentedControlType::class,
             [
                 'choices'           => [
                     $this->translator->trans('mautic.report.report.label.tableorder_dir.asc')  => 'ASC',
                     $this->translator->trans('mautic.report.report.label.tableorder_dir.desc') => 'DESC',
                 ],
-                'expanded'    => false,
                 'multiple'    => false,
                 'label'       => 'mautic.core.order',
                 'label_attr'  => ['class' => 'form-label'],
