@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Mautic\FormBundle\Form\Type;
 
 use Mautic\CoreBundle\Form\EventListener\CleanFormSubscriber;
+use Mautic\CoreBundle\Form\Type\SegmentedControlType;
 use Mautic\CoreBundle\Form\Type\YesNoButtonGroupType;
 use Mautic\FormBundle\Helper\PropertiesAccessor;
 use Mautic\FormBundle\Model\FieldModel;
@@ -71,7 +72,7 @@ final class FormFieldConditionType extends AbstractType
 
         $builder->add(
             'expr',
-            ChoiceType::class,
+            SegmentedControlType::class,
             [
                 'choices'  => [
                     'mautic.core.operator.in'    => 'in',
@@ -79,9 +80,6 @@ final class FormFieldConditionType extends AbstractType
                 ],
                 'label'       => false,
                 'placeholder' => false,
-                'attr'        => [
-                    'class' => 'form-control',
-                ],
                 'required' => false,
             ]
         );
