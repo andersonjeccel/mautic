@@ -32,26 +32,25 @@
 {% set foldersContent %}
                 <div class="pt-16 pe-16 ps-16 pb-16">
                     <h2 class="pb-16">{{ 'mautic.sysinfo.folders.title'|trans }}</h2>
-                    <table class="table table-hover">
-                        <thead>
-                            <tr>
-                                <th>{{ 'mautic.sysinfo.folder.path'|trans }}</th>
-                                <th>{{ 'mautic.sysinfo.is.writable'|trans }}</th>
-                            </tr>
-                        </thead>
-                        {% for folder, isWritable in folders %}
-                            <tr class="{% if isWritable %}bg-success{% else %}bg-danger{% endif %} text-inverse">
-                                <td>{{ folder }}</td>
-                                <td>
-                                    {% if isWritable %}
-                                        {{ 'mautic.sysinfo.writable'|trans }}
-                                    {% else %}
-                                        {{ 'mautic.sysinfo.unwritable'|trans }}
-                                    {% endif %}
-                                </td>
-                            </tr>
-                        {% endfor %}
-                    </table>
+                    {% set rows = [] %}
+                    {% for folder, isWritable in folders %}
+                        {% set rows = rows|merge([{
+                            'className': (isWritable ? 'bg-success' : 'bg-danger') ~ ' text-inverse',
+                            'cells': {
+                                'folder': folder,
+                                'status': (isWritable ? 'mautic.sysinfo.writable' : 'mautic.sysinfo.unwritable')|trans
+                            }
+                        }]) %}
+                    {% endfor %}
+                    {{ include('@MauticCore/Components/data-table.html.twig', {
+                        'id': 'system-folders',
+                        'label': 'mautic.sysinfo.folders.title',
+                        'columns': [
+                            {'key': 'folder', 'label': 'mautic.sysinfo.folder.path'},
+                            {'key': 'status', 'label': 'mautic.sysinfo.is.writable'}
+                        ],
+                        'rows': rows
+                    }, with_context = false) }}
                 </div>
 {% endset %}
 {% set logContent %}
