@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Mautic\LeadBundle\Form\Type;
 
+use Mautic\CoreBundle\Form\Type\SegmentedControlType;
 use Mautic\LeadBundle\Model\ListModel;
 use Symfony\Component\Form\AbstractType;
 use Symfony\Component\Form\Extension\Core\Type\ChoiceType;
@@ -23,7 +24,7 @@ final class DashboardSegmentsBuildTime extends AbstractType
     {
         $builder->add(
             'order',
-            ChoiceType::class,
+            SegmentedControlType::class,
             [
                 'label'             => 'mautic.core.order',
                 'choices'           => [
@@ -31,9 +32,9 @@ final class DashboardSegmentsBuildTime extends AbstractType
                     'mautic.widget.segments.build.time.longest'  => 'DESC',
                 ],
                 'label_attr' => ['class' => 'form-label'],
-                'attr'       => ['class' => 'form-control'],
                 'empty_data' => '',
                 'required'   => false,
+                'placeholder' => 'mautic.core.form.default',
             ]
         );
 
