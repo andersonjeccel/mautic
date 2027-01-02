@@ -5,10 +5,10 @@ namespace Mautic\LeadBundle\Form\Type;
 use Mautic\CoreBundle\Form\EventListener\CleanFormSubscriber;
 use Mautic\CoreBundle\Form\EventListener\FormExitSubscriber;
 use Mautic\CoreBundle\Form\Type\FormButtonsType;
+use Mautic\CoreBundle\Form\Type\SegmentedControlType;
 use Mautic\CoreBundle\Helper\DateTimeHelper;
 use Mautic\LeadBundle\Entity\LeadNote;
 use Symfony\Component\Form\AbstractType;
-use Symfony\Component\Form\Extension\Core\Type\ChoiceType;
 use Symfony\Component\Form\Extension\Core\Type\DateTimeType;
 use Symfony\Component\Form\Extension\Core\Type\TextareaType;
 use Symfony\Component\Form\FormBuilderInterface;
@@ -46,7 +46,7 @@ final class NoteType extends AbstractType
 
         $builder->add(
             'type',
-            ChoiceType::class,
+            SegmentedControlType::class,
             [
                 'label'             => 'mautic.lead.note.form.type',
                 'choices'           => [
@@ -56,7 +56,6 @@ final class NoteType extends AbstractType
                     'mautic.lead.note.type.meeting' => 'meeting',
                 ],
                 'label_attr' => ['class' => 'form-label'],
-                'attr'       => ['class' => 'form-control'],
             ]
         );
 
