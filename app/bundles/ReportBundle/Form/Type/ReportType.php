@@ -368,6 +368,7 @@ final class ReportType extends AbstractType
                 SegmentedControlType::class,
                 [
                     'choices'           => SchedulerEnum::getMonthFrequencyForSelect(),
+                    'data'              => ($options['data'] ?? null)?->getScheduleMonthFrequency() ?? SchedulerEnum::MONTH_FREQUENCY_FIRST,
                     'multiple'          => false,
                     'label'             => 'mautic.report.schedule.month_frequency',
                     'label_attr'        => ['class' => 'form-label'],
