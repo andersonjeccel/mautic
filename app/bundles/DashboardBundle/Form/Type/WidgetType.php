@@ -75,7 +75,6 @@ final class WidgetType extends AbstractType
                 ],
                 'empty_data'        => '100',
                 'label_attr'        => ['class' => 'form-label'],
-                'attr'              => ['class' => 'form-control form-control-widget'],
                 'required'          => false,
                 'placeholder' => 'mautic.core.form.default',
             ]
