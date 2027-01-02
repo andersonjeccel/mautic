@@ -108,7 +108,7 @@ There are lots of good conversations and resources in our Forums. If you're stru
 
 - [GitHub Issues](https://github.com/mautic/mautic/issues)
 - [Forum](https://forum.mautic.org/)
-- [General troubleshooting][troubleshooting] page
+- [Troubleshooting failed updates][troubleshooting] page
 - [User documentation](https://docs.mautic.org), including how to use Mautic
 - [Developer documentation](https://devdocs.mautic.org), including API reference docs
 
@@ -396,6 +396,28 @@ Thanks goes to these wonderful people ([emoji key](https://allcontributors.org/d
     <tr>
       <td align="center" valign="top" width="14.28%"><a href="https://mahmoudalawad.netlify.app"><img src="https://avatars.githubusercontent.com/u/76591349?v=4&size=100" width="100px" height="100px" alt="Mahmoud Alawad"/><br /><sub><b>Mahmoud Alawad</b></sub></a><br /><a href="https://github.com/mautic/mautic/commits?author=mahmoud-alawad" title="Code">💻</a></td>
       <td align="center" valign="top" width="14.28%"><a href="http://victormoni.vercel.app"><img src="https://avatars.githubusercontent.com/u/123900844?v=4&size=100" width="100px" height="100px" alt="Victor Moni"/><br /><sub><b>Victor Moni</b></sub></a><br /><a href="https://github.com/mautic/mautic/commits?author=VictorMoni" title="Code">💻</a></td>
+      <td align="center" valign="top" width="14.28%"><a href="https://github.com/farisbasha"><img src="https://avatars.githubusercontent.com/u/72191505?v=4&size=100" width="100px" height="100px" alt="Faris Basha TM"/><br /><sub><b>Faris Basha TM</b></sub></a><br /><a href="https://github.com/mautic/mautic/commits?author=farisbasha" title="Documentation">📖</a></td>
+      <td align="center" valign="top" width="14.28%"><a href="https://github.com/ghanishftw"><img src="https://avatars.githubusercontent.com/u/305554642?v=4&size=100" width="100px" height="100px" alt="ghanishftw"/><br /><sub><b>ghanishftw</b></sub></a><br /><a href="https://github.com/mautic/mautic/commits?author=ghanishftw" title="Code">💻</a></td>
+      <td align="center" valign="top" width="14.28%"><a href="https://github.com/pfalor"><img src="https://avatars.githubusercontent.com/u/13240892?v=4&size=100" width="100px" height="100px" alt="pfalor"/><br /><sub><b>pfalor</b></sub></a><br /><a href="https://github.com/mautic/mautic/commits?author=pfalor" title="Code">💻</a></td>
+      <td align="center" valign="top" width="14.28%"><a href="https://adiati.com"><img src="https://avatars.githubusercontent.com/u/45172775?v=4&size=100" width="100px" height="100px" alt="Ayu Adiati"/><br /><sub><b>Ayu Adiati</b></sub></a><br /><a href="https://github.com/mautic/mautic/commits?author=adiati98" title="Documentation">📖</a></td>
+      <td align="center" valign="top" width="14.28%"><a href="http://www.leuchtfeuer.com"><img src="https://avatars.githubusercontent.com/u/55587275?v=4&size=100" width="100px" height="100px" alt="Leon Oltmanns"/><br /><sub><b>Leon Oltmanns</b></sub></a><br /><a href="https://github.com/mautic/mautic/pulls?q=is%3Apr+reviewed-by%3ALeonOltmanns" title="Reviewed Pull Requests">👀</a></td>
+    </tr>
+    <tr>
+      <td align="center" valign="top" width="14.28%"><a href="https://github.com/JonasLudwig1998"><img src="https://avatars.githubusercontent.com/u/146742086?v=4&size=100" width="100px" height="100px" alt="JonasLudwig1998"/><br /><sub><b>JonasLudwig1998</b></sub></a><br /><a href="https://github.com/mautic/mautic/pulls?q=is%3Apr+reviewed-by%3AJonasLudwig1998" title="Reviewed Pull Requests">👀</a> <a href="#userTesting-JonasLudwig1998" title="User Testing">📓</a></td>
+      <td align="center" valign="top" width="14.28%"><a href="https://github.com/vukovicpredrag"><img src="https://avatars.githubusercontent.com/u/26460681?v=4&size=100" width="100px" height="100px" alt="Predrag Vukovic"/><br /><sub><b>Predrag Vukovic</b></sub></a><br /><a href="https://github.com/mautic/mautic/commits?author=vukovicpredrag" title="Code">💻</a> <a href="https://github.com/mautic/mautic/pulls?q=is%3Apr+reviewed-by%3Avukovicpredrag" title="Reviewed Pull Requests">👀</a></td>
+      <td align="center" valign="top" width="14.28%"><a href="https://github.com/imaabasiee"><img src="https://avatars.githubusercontent.com/u/105015897?v=4&size=100" width="100px" height="100px" alt="Ima-Abasi E. Effiong"/><br /><sub><b>Ima-Abasi E. Effiong</b></sub></a><br /><a href="#userTesting-imaabasiee" title="User Testing">📓</a></td>
+      <td align="center" valign="top" width="14.28%"><a href="http://davidcelekli.com"><img src="https://avatars.githubusercontent.com/u/318849139?v=4&size=100" width="100px" height="100px" alt="David M. Celekli"/><br /><sub><b>David M. Celekli</b></sub></a><br /><a href="https://github.com/mautic/mautic/commits?author=davidcelekli" title="Code">💻</a></td>
+      <td align="center" valign="top" width="14.28%"><a href="https://redkorn.pl"><img src="https://avatars.githubusercontent.com/u/169778?v=4&size=100" width="100px" height="100px" alt="Przemek Peron"/><br /><sub><b>Przemek Peron</b></sub></a><br /><a href="https://github.com/mautic/mautic/commits?author=przemekperon" title="Code">💻</a></td>
+      <td align="center" valign="top" width="14.28%"><a href="https://samuelmuthui.top"><img src="https://avatars.githubusercontent.com/u/160041254?v=4&size=100" width="100px" height="100px" alt="Samuel Muthui"/><br /><sub><b>Samuel Muthui</b></sub></a><br /><a href="https://github.com/mautic/mautic/commits?author=Engsam1990" title="Code">💻</a></td>
+      <td align="center" valign="top" width="14.28%"><a href="https://github.com/ZainnQureshii"><img src="https://avatars.githubusercontent.com/u/43629888?v=4&size=100" width="100px" height="100px" alt="Zain Qureshi"/><br /><sub><b>Zain Qureshi</b></sub></a><br /><a href="https://github.com/mautic/mautic/commits?author=ZainnQureshii" title="Code">💻</a></td>
+    </tr>
+    <tr>
+      <td align="center" valign="top" width="14.28%"><a href="https://github.com/es-77"><img src="https://avatars.githubusercontent.com/u/101662490?v=4&size=100" width="100px" height="100px" alt="Emmanuel Saleem"/><br /><sub><b>Emmanuel Saleem</b></sub></a><br /><a href="https://github.com/mautic/mautic/commits?author=es-77" title="Documentation">📖</a></td>
+      <td align="center" valign="top" width="14.28%"><a href="https://github.com/alicodezx"><img src="https://avatars.githubusercontent.com/u/72558541?v=4&size=100" width="100px" height="100px" alt="Ali Muhammad Sachwani"/><br /><sub><b>Ali Muhammad Sachwani</b></sub></a><br /><a href="https://github.com/mautic/mautic/commits?author=alicodezx" title="Documentation">📖</a></td>
+      <td align="center" valign="top" width="14.28%"><a href="https://github.com/SirLouen"><img src="https://avatars.githubusercontent.com/u/224787?v=4&size=100" width="100px" height="100px" alt="Manuel Camargo"/><br /><sub><b>Manuel Camargo</b></sub></a><br /><a href="https://github.com/mautic/mautic/commits?author=SirLouen" title="Code">💻</a></td>
+      <td align="center" valign="top" width="14.28%"><a href="https://github.com/EnableServices"><img src="https://avatars.githubusercontent.com/u/93786596?v=4&size=100" width="100px" height="100px" alt="EnableServices"/><br /><sub><b>EnableServices</b></sub></a><br /><a href="https://github.com/mautic/mautic/commits?author=EnableServices" title="Code">💻</a></td>
+      <td align="center" valign="top" width="14.28%"><a href="https://edrispaikan.fr"><img src="https://avatars.githubusercontent.com/u/90679347?v=4&size=100" width="100px" height="100px" alt="Edris Paikan"/><br /><sub><b>Edris Paikan</b></sub></a><br /><a href="https://github.com/mautic/mautic/commits?author=Epaikan1" title="Code">💻</a></td>
+      <td align="center" valign="top" width="14.28%"><a href="https://github.com/adoleaa"><img src="https://avatars.githubusercontent.com/u/24834075?v=4&size=100" width="100px" height="100px" alt="Adole"/><br /><sub><b>Adole</b></sub></a><br /><a href="https://github.com/mautic/mautic/commits?author=adoleaa" title="Code">💻</a></td>
     </tr>
   </tbody>
 </table>
@@ -414,14 +436,14 @@ This project follows the [all-contributors][all-contributors] specification. Con
 [slack]: <https://www.mautic.org/community/get-involved/communication-channels>
 [contributing]: <https://contribute.mautic.org/contributing-to-mautic>
 [contributing-md]: <https://github.com/mautic/mautic/blob/6.x/.github/CONTRIBUTING.md>
-[contribute-developer]: <https://contribute.mautic.org/contributing-to-mautic/developer>
+[contribute-developer]: <https://contribute.mautic.org/en/latest/contributing/developer.html>
 [t1-issues]: <https://github.com/mautic/mautic/issues?q=is%3Aissue+is%3Aopen+label%3AT1>
 [download-mautic]: <https://www.mautic.org/download>
 [tagged-release]: <https://github.com/mautic/mautic/releases>
 [composer]: <http://getcomposer.org/>
 [download-zip]: <https://github.com/mautic/mautic/archive/refs/heads/5.2.zip>
 [ddev-mautic]: <https://kb.mautic.org/article/how-to-set-up-a-mautic-instance-for-testing-locally-with-ddev.html>
-[troubleshooting]: <https://docs.mautic.org/en/troubleshooting>
+[troubleshooting]: <https://docs.mautic.org/en/latest/troubleshooting/troubleshooting.html>
 [community]: <https://www.mautic.org/community>
 [mautic-docs]: <https://docs.mautic.org>
 [dev-docs]: <https://devdocs.mautic.org>

@@ -61,7 +61,7 @@ final class LanguageHelper
      *
      * @return array{error: bool, message?: string, vars?: array<string, string|int>}
      */
-    public function extractLanguagePackage($languageCode): array
+    public function extractLanguagePackage(?string $languageCode): array
     {
         $packagePath = $this->pathsHelper->getSystemPath('cache').'/'.$languageCode.'.zip';
 
@@ -173,12 +173,12 @@ final class LanguageHelper
                 ];
         }
 
-        if (200 != $data->getStatusCode()) {
+        if (200 !== $data->getStatusCode()) {
             // Log the error
             $this->logger->error(
                 sprintf(
                     'An unexpected %1$s code was returned while attempting to fetch the language.  The message received was: %2$s',
-                    $data->code,
+                    $data->getStatusCode(),
                     (string) $data->getBody()
                 )
             );
@@ -262,7 +262,7 @@ final class LanguageHelper
                 ],
             ];
         }
-        if (200 != $data->getStatusCode()) {
+        if (200 !== $data->getStatusCode()) {
             return [
                 'error'   => true,
                 'message' => 'mautic.core.language.helper.error.on.language.server.side',
