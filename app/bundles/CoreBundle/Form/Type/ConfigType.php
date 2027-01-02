@@ -548,7 +548,7 @@ final class ConfigType extends AbstractType
 
         $builder->add(
             'update_stability',
-            ChoiceType::class,
+            SegmentedControlType::class,
             [
                 'choices'           => [
                     'mautic.core.config.update_stability.alpha'  => 'alpha',
@@ -559,7 +559,6 @@ final class ConfigType extends AbstractType
                 'label'             => 'mautic.core.config.form.update.stability',
                 'required'          => false,
                 'attr'              => [
-                    'class'   => 'form-control',
                     'tooltip' => 'mautic.core.config.form.update.stability.tooltip',
                 ],
                 'placeholder'       => false,
