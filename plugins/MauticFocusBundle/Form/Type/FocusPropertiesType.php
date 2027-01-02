@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace MauticPlugin\MauticFocusBundle\Form\Type;
 
+use Mautic\CoreBundle\Form\Type\SegmentedControlType;
 use Mautic\CoreBundle\Form\Type\YesNoButtonGroupType;
 use Symfony\Component\Form\AbstractType;
 use Symfony\Component\Form\Extension\Core\Type\ChoiceType;
@@ -62,7 +63,7 @@ final class FocusPropertiesType extends AbstractType
 
                 $builder->add(
                     'size',
-                    ChoiceType::class,
+                    SegmentedControlType::class,
                     [
                         'choices'           => [
                             'mautic.focus.form.bar.size.large'   => 'large',
@@ -71,7 +72,6 @@ final class FocusPropertiesType extends AbstractType
                         'label'      => 'mautic.focus.form.bar.size',
                         'label_attr' => ['class' => 'form-label'],
                         'attr'       => [
-                            'class'    => 'form-control',
                             'onchange' => 'Mautic.focusUpdatePreview()',
                         ],
                         'required'    => false,
