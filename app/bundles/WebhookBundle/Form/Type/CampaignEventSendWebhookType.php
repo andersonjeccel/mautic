@@ -4,9 +4,9 @@ declare(strict_types=1);
 
 namespace Mautic\WebhookBundle\Form\Type;
 
+use Mautic\CoreBundle\Form\Type\SegmentedControlType;
 use Mautic\CoreBundle\Form\Type\SortableListType;
 use Symfony\Component\Form\AbstractType;
-use Symfony\Component\Form\Extension\Core\Type\ChoiceType;
 use Symfony\Component\Form\Extension\Core\Type\NumberType;
 use Symfony\Component\Form\Extension\Core\Type\UrlType;
 use Symfony\Component\Form\FormBuilderInterface;
@@ -44,7 +44,7 @@ final class CampaignEventSendWebhookType extends AbstractType
 
         $builder->add(
             'method',
-            ChoiceType::class,
+            SegmentedControlType::class,
             [
                 'choices' => [
                     'GET'    => 'get',
@@ -56,9 +56,6 @@ final class CampaignEventSendWebhookType extends AbstractType
                 'multiple'   => false,
                 'label_attr' => ['class' => 'form-label'],
                 'label'      => 'mautic.webhook.event.sendwebhook.method',
-                'attr'       => [
-                    'class' => 'form-control',
-                ],
                 'placeholder'       => false,
                 'required'          => false,
             ]
