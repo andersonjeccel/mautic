@@ -79,6 +79,7 @@ final class FormFieldConditionType extends AbstractType
                     'mautic.core.operator.notin' => 'notIn',
                 ],
                 'label'       => false,
+                'data'        => $options['data']['expr'] ?? 'in',
                 'placeholder' => false,
                 'required' => false,
             ]
