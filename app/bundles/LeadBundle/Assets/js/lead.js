@@ -972,7 +972,7 @@ Mautic.updateLeadFieldBooleanLabels = function(el, label) {
 Mautic.updateLeadFieldOrderChoiceList = function () {
     formData = {
         'object': mQuery('#leadfield_object input:checked').val(),
-        'group': mQuery('#leadfield_group').val()
+        'group': mQuery('#leadfield_group input:checked').val()
     };
     Mautic.ajaxActionRequest('lead:updateLeadFieldOrderChoiceList', formData, function(response) {
         if (response) {

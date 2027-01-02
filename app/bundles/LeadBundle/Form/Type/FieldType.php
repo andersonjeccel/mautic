@@ -78,7 +78,7 @@ final class FieldType extends AbstractType
 
         $builder->add(
             'group',
-            ChoiceType::class,
+            SegmentedControlType::class,
             [
                 'choices' => [
                     'mautic.lead.field.group.core'         => 'core',
@@ -87,11 +87,9 @@ final class FieldType extends AbstractType
                     'mautic.lead.field.group.professional' => 'professional',
                 ],
                 'attr' => [
-                    'class'    => 'form-control',
                     'tooltip'  => 'mautic.lead.field.form.group.help',
                     'onchange' => 'Mautic.updateLeadFieldOrderChoiceList();',
                 ],
-                'expanded'    => false,
                 'multiple'    => false,
                 'label'       => 'mautic.lead.field.group',
                 'placeholder' => false,
