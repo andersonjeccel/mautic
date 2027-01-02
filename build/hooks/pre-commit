@@ -27,7 +27,11 @@ if [ -x "$ROOT/$ECS" ]; then
             else
                 PROJECT="$ROOT"
             fi
-            (cd "$PROJECT" && ddev mutagen sync && ddev composer --working-dir="$DIRECTORY" fixcs -- --no-progress-bar -- "${STAGED[@]}") || exit 1
+            # Flush host edits into the container before fixing; ddev composer already flushes after it runs
+            if (cd "$PROJECT" && ddev describe -j 2>/dev/null | grep -q '"mutagen_enabled":true'); then
+                (cd "$PROJECT" && ddev mutagen sync >/dev/null) || exit 1
+            fi
+            (cd "$PROJECT" && ddev composer --working-dir="$DIRECTORY" fixcs -- --no-progress-bar -- "${STAGED[@]}") || exit 1
         else
             "$ROOT/$ECS" check --fix --no-progress-bar -- "${STAGED[@]}" || exit 1
         fi
