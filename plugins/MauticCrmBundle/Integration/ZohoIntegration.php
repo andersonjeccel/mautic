@@ -5,6 +5,7 @@ namespace MauticPlugin\MauticCrmBundle\Integration;
 use DateTime;
 use Exception;
 use InvalidArgumentException;
+use Mautic\CoreBundle\Form\Type\SegmentedControlType;
 use Mautic\FormBundle\Entity\Form;
 use Mautic\LeadBundle\Entity\Company;
 use Mautic\LeadBundle\Entity\Lead;
@@ -645,7 +646,7 @@ final class ZohoIntegration extends CrmAbstractIntegration
         if ('keys' === $formArea) {
             $builder->add(
                 'datacenter',
-                ChoiceType::class,
+                SegmentedControlType::class,
                 [
                     'choices' => [
                         'mautic.plugin.zoho.zone_us'     => 'zoho.com',
