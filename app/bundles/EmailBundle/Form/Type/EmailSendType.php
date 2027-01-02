@@ -6,10 +6,10 @@ namespace Mautic\EmailBundle\Form\Type;
 
 use Mautic\ChannelBundle\Entity\MessageQueue;
 use Mautic\CoreBundle\Form\Type\ButtonGroupType;
+use Mautic\CoreBundle\Form\Type\SegmentedControlType;
 use Mautic\EmailBundle\Helper\MailHelper;
 use Symfony\Component\Form\AbstractType;
 use Symfony\Component\Form\Extension\Core\Type\ButtonType;
-use Symfony\Component\Form\Extension\Core\Type\ChoiceType;
 use Symfony\Component\Form\Extension\Core\Type\NumberType;
 use Symfony\Component\Form\FormBuilderInterface;
 use Symfony\Component\OptionsResolver\OptionsResolver;
@@ -140,7 +140,7 @@ final class EmailSendType extends AbstractType
                 $data = (!isset($options['data']['priority'])) ? 2 : (int) $options['data']['priority'];
                 $builder->add(
                     'priority',
-                    ChoiceType::class,
+                    SegmentedControlType::class,
                     [
                         'choices' => [
                             'mautic.channel.message.send.priority.normal' => MessageQueue::PRIORITY_NORMAL,
@@ -149,7 +149,6 @@ final class EmailSendType extends AbstractType
                         'label'    => 'mautic.channel.message.send.priority',
                         'required' => false,
                         'attr'     => [
-                            'class'        => 'form-control',
                             'tooltip'      => 'mautic.channel.message.send.priority.tooltip',
                         ],
                         'data'        => $data,
