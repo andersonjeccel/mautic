@@ -417,6 +417,7 @@ Thanks goes to these wonderful people ([emoji key](https://allcontributors.org/d
       <td align="center" valign="top" width="14.28%"><a href="https://github.com/SirLouen"><img src="https://avatars.githubusercontent.com/u/224787?v=4&size=100" width="100px" height="100px" alt="Manuel Camargo"/><br /><sub><b>Manuel Camargo</b></sub></a><br /><a href="https://github.com/mautic/mautic/commits?author=SirLouen" title="Code">💻</a></td>
       <td align="center" valign="top" width="14.28%"><a href="https://github.com/EnableServices"><img src="https://avatars.githubusercontent.com/u/93786596?v=4&size=100" width="100px" height="100px" alt="EnableServices"/><br /><sub><b>EnableServices</b></sub></a><br /><a href="https://github.com/mautic/mautic/commits?author=EnableServices" title="Code">💻</a></td>
       <td align="center" valign="top" width="14.28%"><a href="https://edrispaikan.fr"><img src="https://avatars.githubusercontent.com/u/90679347?v=4&size=100" width="100px" height="100px" alt="Edris Paikan"/><br /><sub><b>Edris Paikan</b></sub></a><br /><a href="https://github.com/mautic/mautic/commits?author=Epaikan1" title="Code">💻</a></td>
+      <td align="center" valign="top" width="14.28%"><a href="https://github.com/adoleaa"><img src="https://avatars.githubusercontent.com/u/24834075?v=4&size=100" width="100px" height="100px" alt="Adole"/><br /><sub><b>Adole</b></sub></a><br /><a href="https://github.com/mautic/mautic/commits?author=adoleaa" title="Code">💻</a></td>
     </tr>
   </tbody>
 </table>
