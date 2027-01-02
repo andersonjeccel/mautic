@@ -19,9 +19,10 @@ final class SysinfoControllerTest extends MauticMysqlTestCase
         $crawler = $this->client->request(Request::METHOD_GET, '/s/sysinfo');
         self::assertResponseIsSuccessful();
 
-        $dbVersion       = $crawler->filterXPath("//td[@id='dbinfo-version']")->text();
-        $dbDriver        = $crawler->filterXPath("//td[@id='dbinfo-driver']")->text();
-        $dbPlatform      = $crawler->filterXPath("//td[@id='dbinfo-platform']")->text();
+        $databaseTable   = $crawler->filter('#dbinfo table');
+        $dbVersion       = $databaseTable->filter('#dbinfo-version')->text();
+        $dbDriver        = $databaseTable->filter('#dbinfo-driver')->text();
+        $dbPlatform      = $databaseTable->filter('#dbinfo-platform')->text();
         $recommendations = $crawler->filter('#recommendations');
 
         $this->assertSame($dbInfo['version'], $dbVersion);

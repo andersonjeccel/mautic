@@ -69,28 +69,19 @@
 {% set dbinfoContent %}
                 <div class="pt-16 pe-16 ps-16 pb-16">
                     <h2 class="pb-16">{{ 'mautic.sysinfo.dbinfo.title'|trans }}</h2>
-                    <table class="table table-bordered">
-                        <thead>
-                            <tr>
-                                <th>{{ 'mautic.sysinfo.dbinfo.property'|trans }}</th>
-                                <th>{{ 'mautic.sysinfo.dbinfo.value'|trans }}</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            <tr>
-                                <td>{{ 'mautic.sysinfo.dbinfo.version'|trans }}</td>
-                                <td id="dbinfo-version">{{ dbInfo.version }}</td>
-                            </tr>
-                            <tr>
-                                <td>{{ 'mautic.sysinfo.dbinfo.driver'|trans }}</td>
-                                <td id="dbinfo-driver">{{ dbInfo.driver }}</td>
-                            </tr>
-                            <tr>
-                                <td>{{ 'mautic.sysinfo.dbinfo.platform'|trans }}</td>
-                                <td id="dbinfo-platform">{{ dbInfo.platform }}</td>
-                            </tr>
-                        </tbody>
-                    </table>
+                    {{ include('@MauticCore/Components/data-table.html.twig', {
+                        'id': 'system-database-info',
+                        'label': 'mautic.sysinfo.dbinfo.title',
+                        'columns': [
+                            {'key': 'property', 'label': 'mautic.sysinfo.dbinfo.property'},
+                            {'key': 'value', 'label': 'mautic.sysinfo.dbinfo.value'}
+                        ],
+                        'rows': [
+                            {'cells': {'property': 'mautic.sysinfo.dbinfo.version'|trans, 'value': {'label': dbInfo.version, 'attr': {'id': 'dbinfo-version'}}}},
+                            {'cells': {'property': 'mautic.sysinfo.dbinfo.driver'|trans, 'value': {'label': dbInfo.driver, 'attr': {'id': 'dbinfo-driver'}}}},
+                            {'cells': {'property': 'mautic.sysinfo.dbinfo.platform'|trans, 'value': {'label': dbInfo.platform, 'attr': {'id': 'dbinfo-platform'}}}}
+                        ]
+                    }, with_context = false) }}
                 </div>
 {% endset %}
 {{ include('@MauticCore/Components/tabs.html.twig', {
