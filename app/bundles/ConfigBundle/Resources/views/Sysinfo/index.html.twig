@@ -35,10 +35,10 @@
                     {% set rows = [] %}
                     {% for folder, isWritable in folders %}
                         {% set rows = rows|merge([{
-                            'className': (isWritable ? 'bg-success' : 'bg-danger') ~ ' text-inverse',
+                            'className': (isWritable ? 'bg-success' : 'bg-danger'),
                             'cells': {
-                                'folder': folder,
-                                'status': (isWritable ? 'mautic.sysinfo.writable' : 'mautic.sysinfo.unwritable')|trans
+                                'folder': {'label': folder, 'className': 'text-inverse'},
+                                'status': {'label': (isWritable ? 'mautic.sysinfo.writable' : 'mautic.sysinfo.unwritable')|trans, 'className': 'text-inverse'}
                             }
                         }]) %}
                     {% endfor %}
